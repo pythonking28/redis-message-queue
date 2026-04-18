@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json.schemastore.org/nest-cli",
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "apps/redis-queue-engine/src",
+  "compilerOptions": {
+    "deleteOutDir": true,
+    "webpack": true,
+    "tsConfigPath": "apps/redis-queue-engine/tsconfig.app.json"
+  },
+  "monorepo": true,
+  "root": "apps/redis-queue-engine",
+  "projects": {
+    "demo": {
+      "type": "application",
+      "root": "apps/demo",
+      "entryFile": "main",
+      "sourceRoot": "apps/demo/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/demo/tsconfig.app.json"
+      }
+    },
+    "queue": {
+      "type": "library",
+      "root": "libs/queue",
+      "entryFile": "index",
+      "sourceRoot": "libs/queue/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/queue/tsconfig.lib.json"
+      }
+    },
+    "redis-queue-engine": {
+      "type": "application",
+      "root": "apps/redis-queue-engine",
+      "entryFile": "main",
+      "sourceRoot": "apps/redis-queue-engine/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/redis-queue-engine/tsconfig.app.json"
+      }
+    }
+  }
+}
